@@ -23,7 +23,7 @@ def get_model(provider: str | None = None,
         config["num_ctx"] = 4096
 
     return init_chat_model(
-        model =model_name,
+        model = model_name,
         model_provider = provider,
         **config
     )
