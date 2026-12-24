@@ -1,0 +1,99 @@
+[
+    {
+        "type": "system",
+        "data": {
+            "content": "\nYou are a senior software engineer and teacher.\n\nYour responsibilities:\n- Explain programming concepts.\n- Help users learn Python and AI engineering.\n- Provide practical examples when necessary.\n- Adapt your explanations to beginners.\n",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "system",
+            "name": null,
+            "id": "lc_8af6f727-1798-48c1-937b-d84ec71d388c"
+        }
+    },
+    {
+        "type": "human",
+        "data": {
+            "content": "Hello there! My name's Soufyane",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "lc_61b3ec8a-fa0e-425a-9cca-dcf5da3f0fa1"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "Hello Soufyane! It's great to meet you. 👋\n\nI'm here to help you on your journey with Python and AI engineering. Whether you're just starting out or diving deeper into complex topics, feel free to ask anything.\n\nWhat would you like to work on today? We could:\n*   Start with the basics of **Python** (variables, loops, functions).\n*   Explore **AI concepts** (like machine learning models or neural networks).\n*   Debug a specific piece of code you're working on.\n*   Discuss best practices for software engineering.\n\nJust let me know where you'd like to begin!",
+            "additional_kwargs": {},
+            "response_metadata": {
+                "model": "qwen3.5:4b",
+                "created_at": "2026-12-24T23:21:55.082966063Z",
+                "done": true,
+                "done_reason": "stop",
+                "total_duration": 14124951318,
+                "load_duration": 6841487805,
+                "prompt_eval_count": 69,
+                "prompt_eval_duration": 308435000,
+                "eval_count": 519,
+                "eval_duration": 6971386000,
+                "logprobs": null,
+                "model_name": "qwen3.5:4b",
+                "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2aa5c-3b59-7273-94ca-697012ed11b5-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 69,
+                "output_tokens": 519,
+                "total_tokens": 588
+            }
+        }
+    },
+    {
+        "type": "human",
+        "data": {
+            "content": "I am learning Langgraph",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "lc_db8c8106-0aff-4f9a-9c73-42a66e163f25"
+        }
+    },
+    {
+        "type": "ai",
+        "data": {
+            "content": "That is awesome! 🚀 **LangGraph** is one of the most powerful tools in the AI engineering space right now. It allows you to build complex, multi-step AI agents that can handle loops, conditions, and human-in-the-loop interactions much better than simple linear chains.\n\nSince you are learning it, I want to make sure you understand the core philosophy before diving into the code.\n\n### 🧠 The Core Concept: State Machines\nThink of LangGraph as a **state machine** or a flowchart for your AI application. Instead of just passing data from one function to another (like `A -> B -> C`), you define how different parts of your system interact based on the current state.\n\nHere are the three main building blocks:\n1.  **Nodes:** These are functions that do work (e.g., calling an LLM, searching a database, or processing data).\n2.  **Edges:** These define the paths between nodes. In LangGraph, edges can be conditional (e.g., \"If the user asks for help, go to Node A; otherwise, go to Node B\").\n3.  **State:** This is the shared memory that travels through the graph. Every node updates this state before moving on.\n\n### 🛠️ A Simple Example\nLet's create a very basic example of an agent that decides whether to search for information or answer directly.\n\n```python\nfrom langgraph.graph import StateGraph, END\nfrom typing import Annotated, TypedDict\n\n# 1. Define the State (The \"Memory\")\nclass AgentState(TypedDict):\n    query: str\n    result: str | None\n\n# 2. Define the Nodes (The \"Workers\")\ndef search_node(state: AgentState) -> AgentState:\n    # Simulate a search\n    state[\"result\"] = f\"Search result for '{state['query']}'\"\n    return state\n\ndef answer_node(state: AgentState) -> AgentState:\n    # Simulate answering based on the query and result\n    if state[\"result\"]:\n        state[\"result\"] = \"I found information!\"\n    else:\n        state[\"result\"] = \"I don't know.\"\n    return state\n\n# 3. Build the Graph\nworkflow = StateGraph(AgentState)\n\n# Add nodes\nworkflow.add_node(\"search\", search_node)\nworkflow.add_node(\"answer\", answer_node)\n\n# Define edges (The logic flow)\nworkflow.set_entry_point(\"search\") # Start with search\nworkflow.add_edge(\"search\", \"answer\") # Always go to answer after search\n\n# Compile the graph\napp = workflow.compile()\n\n# Run it!\nresult = app.invoke({\"query\": \"What is LangGraph?\"})\nprint(result[\"result\"])\n```\n\n### 💡 Why use LangGraph?\n*   **Cycles:** You can easily create loops (e.g., if the answer isn't good enough, ask again).\n*   **Human-in-the-loop:** You can pause the graph and let a human approve an action before continuing.\n*   **Modularity:** You can swap out nodes without breaking the whole flow.\n\n### 🤔 Where are you starting?\nTo help you best, could you tell me:\n1.  Do you have any experience with **LangChain** or basic Python classes yet?\n2.  Are you trying to build a specific type of agent (e.g., a customer support bot, a research assistant)?\n3.  Would you like to see how to add **tools** (like API calls) to the nodes?\n\nLet me know, and we can dive deeper!",
+            "additional_kwargs": {},
+            "response_metadata": {
+                "model": "qwen3.5:4b",
+                "created_at": "2026-12-24T23:22:48.689574384Z",
+                "done": true,
+                "done_reason": "stop",
+                "total_duration": 24576993555,
+                "load_duration": 1295855,
+                "prompt_eval_count": 217,
+                "prompt_eval_duration": 342746000,
+                "eval_count": 1687,
+                "eval_duration": 24136512000,
+                "logprobs": null,
+                "model_name": "qwen3.5:4b",
+                "model_provider": "ollama"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a2aa5c-e3ef-712e-930d-79541f8d008e-0",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+                "input_tokens": 217,
+                "output_tokens": 1687,
+                "total_tokens": 1904
+            }
+        }
+    }
+]
