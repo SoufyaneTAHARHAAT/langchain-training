@@ -45,30 +45,30 @@ print(response.tool_calls)
 
 
 # Execute requested tools
-# for tool_call in response.tool_calls:
+for tool_call in response.tool_calls:
 
-#     if tool_call["name"] == "get_stock":
+    if tool_call["name"] == "get_stock":
 
-#         result = get_stock.invoke(
-#             tool_call["args"]
-#         )
+        result = get_stock.invoke(
+            tool_call["args"]
+        )
 
-#         tool_message = ToolMessage(
-#             content=str(result),
-#             tool_call_id=tool_call["id"],
-#             name=tool_call["name"]
-#         )
+        tool_message = ToolMessage(
+            content=str(result),
+            tool_call_id=tool_call["id"],
+            name=tool_call["name"]
+        )
 
-#         messages.append(tool_message)
+        messages.append(tool_message)
 
 
-# # Second LLM call, if an available tool was requested
-# if response.tool_calls:
-#     final_response = model.invoke(messages)
+# Second LLM call, if an available tool was requested
+if response.tool_calls:
+    final_response = model.invoke(messages)
 
-#     messages.append(final_response)
+    messages.append(final_response)
 
-#     print(final_response.content)
+    print(final_response.content)
 
-# else:
-#     print(response.content)
+else:
+    print(response.content)
